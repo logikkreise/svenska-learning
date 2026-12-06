@@ -7,12 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <header class="top"><div class="wrap">
-<nav class="nav" aria-label="Hauptnavigation"><a class="logo" href="./"><img src="assets/favicon.svg" alt="" width="22" height="22">Svenska</a><a href="./">Start</a><a href="lernpfad.html" aria-current="page">Lernpfad</a><a href="nachschlagen.html">Nachschlagen</a><a href="./#ueben">Üben</a></nav>
+<nav class="nav" aria-label="Hauptnavigation"><a class="logo" href="./"><img src="assets/favicon.svg" alt="" width="22" height="22">Svenska</a><a href="./">Start</a><a href="lernpfad.html" aria-current="page">Lernpfad</a><a href="nachschlagen.html">Nachschlagen</a><a href="./#ueben">Üben</a><button class="theme" id="theme" type="button" aria-label="Farbmodus wechseln">◐ Auto</button></nav>
 <h1>Lernpfad A2 → B2</h1>
 <p>Dein Weg in 17 Modulen und drei Checkpoints, mit Themen aus Alltag und Arbeit.</p>
 <nav class="jump"><a href="#a2">A2+</a><a href="#b1">B1</a><a href="#b2">B2</a><a href="#sichern">Sichern</a></nav>
@@ -61,6 +62,7 @@
 </main>
 <footer><div class="wrap">Svenska lernen von Deutsch aus · Dein Fortschritt wird nur in deinem Browser gespeichert. <a href="lernpfad.html#sichern">Fortschritt sichern</a></div></footer>
 <script src="assets/stack.js"></script>
+<script src="assets/theme.js"></script>
 <script src="assets/modules.js"></script><script src="assets/lernpfad.js"></script>
 </body>
 </html>

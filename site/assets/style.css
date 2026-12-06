@@ -4,6 +4,7 @@
    COLOUR and TYPE: Schwedenblau, Gelb als Akzent, weißes Papier; Lexend + Inter
    LAYOUT: Titelband, eine Spalte bis 900px */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1724);--ink:light-dark(#14202e,#e8eef6);--mut:light-dark(#536273,#9fb0c3);--blue:#0b4f8a;--blueT:light-dark(#0b4f8a,#8cc4ff);--blue2:light-dark(#e7f0fa,#14263b);--yel:#f7c600;--line:light-dark(#d8e1ec,#243a53);--ok:light-dark(#11734b,#5fd3a0);--okbg:light-dark(#e3f6ec,#123326);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fdecea,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -151,3 +152,6 @@ textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;padding
 .lvcard b{font:700 20px Lexend,sans-serif;color:var(--blueT)}
 .lvcard p{margin:4px 0 10px;color:var(--mut);font-size:14px}
 .tile small{display:block;color:var(--mut);margin-top:8px;font-size:13px}
+
+.nav .theme{margin-left:auto;font:600 14px Inter,sans-serif;color:#fff;background:#0a4073;border:1px solid #2a6aa8;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.nav .theme:hover{border-color:var(--yel)}
