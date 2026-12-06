@@ -1,13 +1,15 @@
 // Gemeinsame Quiz-Engine. Eine Seite setzt window.QUIZ = {id, title, sections:[{title, intro, items:[...]}]}
 // und enthält <div id="quiz"></div>. Item-Typen: mc, build, input, cloze.
-{
-const Q = window.QUIZ;
+// startQuiz(Q) kann von einer Seite erneut aufgerufen werden (z. B. nach Themenwechsel).
+// section.pick = n zieht bei jedem Durchgang n zufällige Aufgaben aus der Section.
+window.startQuiz = function (Q) {
 const root = document.getElementById('quiz');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sh = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
 const norm = s => s.toLowerCase().replace(/[.!?,]/g, '').replace(/\s+/g, ' ').trim();
 const pts = it => it.type === 'cloze' ? it.answers.length : 1;
-let secs = Q.sections, retry = false, total = 0, ok = 0, done = 0, wrong = new Set();
+const fresh = () => Q.sections.map(s => s.pick && s.items.length > s.pick ? { ...s, items: sh(s.items).slice(0, s.pick) } : s);
+let secs = fresh(), retry = false, total = 0, ok = 0, done = 0, wrong = new Set();
 
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
@@ -71,7 +73,7 @@ function render() {
     `<div class="result" id="res"></div><button class="btn" id="again">${retry ? 'Zurück zum ganzen Test' : 'Prüfung neu starten'}</button>`;
   const qs = root.querySelectorAll('.q');
   qs.forEach((q, k) => bind(q, items[k]));
-  document.getElementById('again').addEventListener('click', () => { secs = Q.sections; retry = false; render(); root.scrollIntoView(); });
+  document.getElementById('again').addEventListener('click', () => { secs = fresh(); retry = false; render(); root.scrollIntoView(); });
   upd();
 }
 
@@ -124,4 +126,5 @@ function bind(q, it) {
 }
 
 render();
-}
+};
+if (window.QUIZ) startQuiz(window.QUIZ);
