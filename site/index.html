@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Svenska · Svenska</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="./">← Svenska · Übersicht</a>
+<h1>Svenska</h1>
+<p>Schwedisch lernen von Deutsch aus: Lektionen, Übungen und Vokabeltests. Hej och välkommen!</p>
+
+</div></header>
+<main class="wrap">
+<div class="tiles"><a class="tile" href="grundlagen.html" data-id="grundlagen"><h3>Grundlagen</h3><p>Grammatik-Begriffe einfach erklärt: Nomen, Verb, Infinitiv, Präsens, Perfekt …</p><div class="best"></div></a><a class="tile" href="denkverben.html" data-id="denkverben"><h3>„Ich denke“</h3><p>tro, tycka oder tänka? Lektion und Prüfung.</p><div class="best"></div></a><a class="tile" href="v2-regel.html" data-id="v2"><h3>V2-Regel</h3><p>Wortstellung im Haupt- und Nebensatz. Lektion, Prüfung und Satzbau.</p><div class="best"></div></a><a class="tile" href="vokabeltest-1.html" data-id="vokabel1"><h3>Vokabeltest 1</h3><p>Alltag und Arbeit: falsche Freunde, en/ett, Lückentext und mehr.</p><div class="best"></div></a></div><script>for(const t of document.querySelectorAll(".tile")){let b=null;try{b=JSON.parse(localStorage.getItem("best-"+t.dataset.id))}catch(e){}if(b!=null)t.querySelector(".best").textContent="Bestes Ergebnis: "+b+" %"}</script>
+</main>
+<footer><div class="wrap">Svenska lernen von Deutsch aus · Dein Fortschritt wird nur in deinem Browser gespeichert.</div></footer>
+<script src="assets/stack.js"></script>
+
+</body>
+</html>
