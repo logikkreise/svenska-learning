@@ -46,12 +46,12 @@ jobs:
         id: guard
         env:
           HAS_KEY: ${{ secrets.SSH_PRIVATE_KEY != '' }}
-          HAS_KNOWN: ${{ secrets.SSH_KNOWN_HOSTS != '' }}
+          HAS_KNOWN: ${{ (secrets.SSH_KNOWN_HOSTS || vars.SSH_KNOWN_HOSTS) != '' }}
         run: |
           missing=""
           [ -n "$SSH_HOST" ] || missing="$missing SSH_HOST"
           [ -n "$SSH_USER" ] || missing="$missing SSH_USER"
-          [ "$HAS_KEY" = "true" ] || missing="$missing SSH_PRIVATE_KEY"
+          [ "$HAS_KEY" = "true" ] || missing="$missing SSH_PRIVATE_KEY(muss ein Secret sein)"
           [ "$HAS_KNOWN" = "true" ] || missing="$missing SSH_KNOWN_HOSTS"
           echo "Port: $SSH_PORT · Ziel: $DEPLOY_PATH"
           if [ -n "$missing" ]; then
@@ -63,7 +63,7 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS || vars.SSH_KNOWN_HOSTS }}
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
