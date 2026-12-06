@@ -34,18 +34,28 @@ jobs:
       name: production
       url: https://svenska.logikkreise.de
     env:
-      SSH_HOST: ${{ secrets.SSH_HOST }}
-      SSH_USER: ${{ secrets.SSH_USER }}
-      SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+      # Host, Benutzer und Port dürfen Secrets oder Variables sein
+      SSH_HOST: ${{ secrets.SSH_HOST || vars.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER || vars.SSH_USER }}
+      SSH_PORT: ${{ secrets.SSH_PORT || vars.SSH_PORT || '22' }}
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/var/www/svenska' }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Secrets vorhanden?
         id: guard
+        env:
+          HAS_KEY: ${{ secrets.SSH_PRIVATE_KEY != '' }}
+          HAS_KNOWN: ${{ secrets.SSH_KNOWN_HOSTS != '' }}
         run: |
-          if [ -z "$SSH_HOST" ] || [ -z "$SSH_USER" ]; then
-            echo "::warning::SSH_HOST/SSH_USER fehlen – Deploy übersprungen. Siehe README."
+          missing=""
+          [ -n "$SSH_HOST" ] || missing="$missing SSH_HOST"
+          [ -n "$SSH_USER" ] || missing="$missing SSH_USER"
+          [ "$HAS_KEY" = "true" ] || missing="$missing SSH_PRIVATE_KEY"
+          [ "$HAS_KNOWN" = "true" ] || missing="$missing SSH_KNOWN_HOSTS"
+          echo "Port: $SSH_PORT · Ziel: $DEPLOY_PATH"
+          if [ -n "$missing" ]; then
+            echo "::warning::Deploy übersprungen, es fehlt:$missing (Settings → Secrets and variables → Actions → Repository secrets)"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
