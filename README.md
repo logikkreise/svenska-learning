@@ -12,6 +12,8 @@ Live: **https://svenska.logikkreise.de**
 ```
 site/
   index.html            Startseite
+  lernpfad.html         Lernpfad A2 → B2, Fortschritt, Export/Import
+  modul-01.html         Modul 1: Vergangenheit erzählen
   grundlagen.html       Grammatik-Begriffe + Übung
   denkverben.html       tro / tycka / tänka + Prüfung
   v2-regel.html         V2-Regel + Prüfung + Satzbau
@@ -19,6 +21,9 @@ site/
   assets/style.css      gemeinsames Design (Hell/Dunkel)
   assets/quiz.js        Quiz-Engine
   assets/stack.js       Tabellen auf dem Handy
+  assets/modules.js     Modul-Liste des Lernpfads (Titel, Ziele, Stunden, Tests, Links)
+  assets/lernpfad.js    Fortschrittsberechnung und Export/Import
+  assets/cards.js       Karteikarten (window.CARDS)
 deploy/nginx-…conf      nginx-Konfiguration
 .github/workflows/      Deploy-Workflow
 ```
@@ -114,3 +119,5 @@ Jede Übungsseite setzt `window.QUIZ` und bindet `assets/quiz.js` ein:
 | `cloze` | `text` mit `(1)`, `(2)` …, `bank`, `answers`, `e` |
 
 Neue Seite auf der Startseite (`index.html`) als Kachel mit `data-id` = Quiz-`id` verlinken.
+
+Neues Modul: Seite `modul-NN.html` mit Quiz-`id` `mNN` anlegen und in `assets/modules.js` beim Modul `links` setzen. Ein Modul gilt als geschafft, wenn alle `tests` mindestens 70 % erreichen.

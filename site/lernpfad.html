@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernpfad A2 → B2 · Svenska</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="./">← Svenska · Übersicht</a>
+<h1>Lernpfad A2 → B2</h1>
+<p>Dein Weg in 17 Modulen und drei Checkpoints, mit Themen aus Alltag und Arbeit.</p>
+<nav class="jump"><a href="#a2">A2+</a><a href="#b1">B1</a><a href="#b2">B2</a><a href="#sichern">Sichern</a></nav>
+</div></header>
+<main class="wrap">
+
+<div class="overview">
+  <div class="panel">
+    <h3>Dein Fortschritt</h3>
+    <div class="big" id="pct">0 %</div>
+    <p id="hrs" style="margin:6px 0 0"></p>
+    <div class="track" id="track"></div>
+    <p id="weeks" style="margin:8px 0 0;color:var(--mut)"></p>
+    <div class="set"><label for="hpw">Lernzeit pro Woche (Std.)</label><input id="hpw" type="number" min="1" max="40" inputmode="numeric"></div>
+  </div>
+  <div class="panel">
+    <h3>So arbeitest du mit dem Lernpfad</h3>
+    <p style="margin:0">Arbeite die Module der Reihe nach durch. Ein Modul ist geschafft, wenn du den Modultest mit mindestens 70 % bestehst. Am Ende jeder Stufe prüft ein Checkpoint, ob alles sitzt.</p>
+    <div id="next"></div>
+  </div>
+</div>
+
+<h2 id="woche">Eine typische Lernwoche (6 Stunden)</h2>
+<table class="stack">
+  <thead><tr><th>Was</th><th>Wie lange</th><th>Wie</th></tr></thead>
+  <tbody>
+    <tr><td>Lektion des Moduls</td><td>2 Std.</td><td>Erklärungen lesen, Beispiele laut sprechen, Notizen machen</td></tr>
+    <tr><td>Vokabeln</td><td>täglich 10 Min.</td><td>Karteikarten im Modul, schwierige Wörter wiederholen</td></tr>
+    <tr><td>Hören</td><td>1 Std.</td><td>Sveriges Radio „Klartext“ oder SVT „Nyheter på lätt svenska“, später normale Nachrichten</td></tr>
+    <tr><td>Lesen</td><td>1 Std.</td><td>8 Sidor (Nachrichten in einfacher Sprache), später Göteborgs-Posten</td></tr>
+    <tr><td>Sprechen</td><td>1 Std.</td><td>Mit Kollegen bewusst Schwedisch sprechen: „Kan vi prata svenska? Jag vill öva.“</td></tr>
+    <tr><td>Modultest</td><td>30 Min.</td><td>Wenn das Modul durch ist. Unter 70 %: Lektion wiederholen, Test erneut machen</td></tr>
+  </tbody>
+</table>
+<p class="sec-intro">Die Stundenangaben der Module zählen nur die Kernarbeit. Hören, Lesen und Sprechen im Alltag kommen dazu und machen am Ende den Unterschied.</p>
+
+<div id="levels"></div>
+
+<h2 id="sichern">Fortschritt sichern und übertragen</h2>
+<p>Dein Fortschritt liegt nur in diesem Browser. Mit einem Code kannst du ihn sichern oder auf ein anderes Gerät übertragen.</p>
+<textarea id="io" placeholder="Hier erscheint dein Code, oder füge einen Code von einem anderen Gerät ein." aria-label="Fortschritts-Code"></textarea>
+<button class="btn main" id="exp">Code erzeugen und kopieren</button><button class="btn" id="imp">Übernehmen</button>
+<p id="iomsg" class="sec-intro" style="margin-top:10px"></p>
+
+</main>
+<footer><div class="wrap">Svenska lernen von Deutsch aus · Dein Fortschritt wird nur in deinem Browser gespeichert. <a href="lernpfad.html#sichern">Fortschritt sichern</a></div></footer>
+<script src="assets/stack.js"></script>
+<script src="assets/modules.js"></script><script src="assets/lernpfad.js"></script>
+</body>
+</html>
