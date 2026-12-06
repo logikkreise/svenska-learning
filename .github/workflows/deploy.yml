@@ -66,9 +66,14 @@ jobs:
           SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS || vars.SSH_KNOWN_HOSTS }}
         run: |
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          # Windows-Zeilenenden entfernen, falls beim Kopieren eingefügt
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          # Fingerprint (öffentlich, nicht geheim) zum Abgleich mit authorized_keys
+          ssh-keygen -y -f ~/.ssh/deploy_key > ~/.ssh/deploy_key.pub || { echo "::error::SSH_PRIVATE_KEY ist kein gültiger privater Schlüssel"; exit 1; }
+          echo "Schlüssel: $(ssh-keygen -lf ~/.ssh/deploy_key.pub)"
+          echo "Host:      $(ssh-keygen -lf ~/.ssh/known_hosts)"
           chmod 644 ~/.ssh/known_hosts
 
       - name: Veröffentlichen (rsync)
@@ -85,4 +90,4 @@ jobs:
 
       - name: SSH-Schlüssel entfernen
         if: always()
-        run: rm -f ~/.ssh/deploy_key
+        run: rm -f ~/.ssh/deploy_key ~/.ssh/deploy_key.pub
