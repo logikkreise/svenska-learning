@@ -3,22 +3,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
-function status(m) {
-  const sc = m.tests.map(t => get('best-' + t));
-  const done = sc.every(s => s != null && s >= PASS);
-  const started = sc.some(s => s != null);
-  return { sc, st: done ? 'done' : started ? 'started' : m.links ? 'open' : 'planned' };
-}
-const label = { done: 'Geschafft', started: 'Begonnen', open: 'Bereit', planned: 'In Vorbereitung' };
+const label = STATUS_LABEL;
 
 function render() {
-  const all = MODULES.map(m => ({ m, ...status(m) }));
-  const hoursAll = MODULES.reduce((n, m) => n + m.hours, 0);
-  const hoursDone = all.filter(x => x.st === 'done').reduce((n, x) => n + x.m.hours, 0);
-  const pct = Math.round(hoursDone / hoursAll * 100);
+  const P = progress(), all = P.all, hoursAll = P.total, hoursDone = P.done, pct = P.pct;
   const perWeek = Math.max(1, +(get('hours-per-week') || 6));
   const weeks = Math.ceil((hoursAll - hoursDone) / perWeek);
-  const next = all.find(x => x.st !== 'done' && x.m.links);
+  const next = P.next;
 
   document.getElementById('pct').textContent = pct + ' %';
   document.getElementById('hrs').textContent = `${hoursDone} von ${hoursAll} Kernstunden geschafft`;

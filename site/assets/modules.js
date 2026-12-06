@@ -55,3 +55,19 @@ window.MODULES = [
   { n: 'B2', level: 'b2', checkpoint: true, title: 'Checkpoint B2', grammar: 'Test im Stil einer B2-Prüfung', theme: 'Alle Fertigkeiten',
     goals: ['B2 nachweisen'], hours: 8, links: null, tests: ['cp-b2'] }
 ];
+
+// Gemeinsame Helfer für Startseite und Lernpfad
+window.bestOf = id => { try { return JSON.parse(localStorage.getItem('best-' + id)); } catch (e) { return null; } };
+window.modStatus = m => {
+  const sc = m.tests.map(bestOf);
+  const done = sc.every(s => s != null && s >= PASS);
+  const started = sc.some(s => s != null);
+  return { sc, st: done ? 'done' : started ? 'started' : m.links ? 'open' : 'planned' };
+};
+window.STATUS_LABEL = { done: 'Geschafft', started: 'Begonnen', open: 'Bereit', planned: 'In Vorbereitung' };
+window.progress = () => {
+  const all = MODULES.map(m => ({ m, ...modStatus(m) }));
+  const total = MODULES.reduce((n, m) => n + m.hours, 0);
+  const done = all.filter(x => x.st === 'done').reduce((n, x) => n + x.m.hours, 0);
+  return { all, total, done, pct: Math.round(done / total * 100), next: all.find(x => x.st !== 'done' && x.m.links), any: all.some(x => x.st !== 'open' && x.st !== 'planned') };
+};

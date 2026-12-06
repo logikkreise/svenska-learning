@@ -12,16 +12,66 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="home" href="./">← Svenska · Übersicht</a>
+<nav class="nav" aria-label="Hauptnavigation"><a class="logo" href="./"><img src="assets/favicon.svg" alt="" width="22" height="22">Svenska</a><a href="./" aria-current="page">Start</a><a href="lernpfad.html">Lernpfad</a><a href="nachschlagen.html">Nachschlagen</a><a href="./#ueben">Üben</a></nav>
 <h1>Svenska</h1>
-<p>Schwedisch lernen von Deutsch aus: Lektionen, Übungen und Vokabeltests. Hej och välkommen!</p>
+<p>Schwedisch lernen von Deutsch aus: von A2 bis B2, mit Themen aus Alltag und Arbeit. Hej och välkommen!</p>
 
 </div></header>
 <main class="wrap">
-<div class="tiles"><a class="tile" href="lernpfad.html" style="grid-column:1/-1;background:var(--blue);border-color:var(--blue)"><h3 style="color:#fff">Lernpfad A2 → B2</h3><p style="color:#d6e6f7">17 Module und drei Checkpoints mit Fortschrittsanzeige. Hier geht es weiter.</p><div class="best" id="lp" style="color:var(--yel)"></div></a><a class="tile" href="modul-01.html" data-id="m01"><h3>Modul 1: Vergangenheit</h3><p>Präteritum und Perfekt, Verbgruppen, Zeitausdrücke, Wortschatz Wochenende.</p><div class="best"></div></a><a class="tile" href="grundlagen.html" data-id="grundlagen"><h3>Grundlagen</h3><p>Grammatik-Begriffe einfach erklärt: Nomen, Verb, Infinitiv, Präsens, Perfekt …</p><div class="best"></div></a><a class="tile" href="denkverben.html" data-id="denkverben"><h3>„Ich denke“</h3><p>tro, tycka oder tänka? Lektion und Prüfung.</p><div class="best"></div></a><a class="tile" href="v2-regel.html" data-id="v2"><h3>V2-Regel</h3><p>Wortstellung im Haupt- und Nebensatz. Lektion, Prüfung und Satzbau.</p><div class="best"></div></a><a class="tile" href="vokabeltest-1.html" data-id="vokabel1"><h3>Vokabeltest 1</h3><p>Alltag und Arbeit: falsche Freunde, en/ett, Lückentext und mehr.</p><div class="best"></div></a></div><script>for(const t of document.querySelectorAll(".tile")){let b=null;try{b=JSON.parse(localStorage.getItem("best-"+t.dataset.id))}catch(e){}if(b!=null)t.querySelector(".best").textContent="Bestes Ergebnis: "+b+" %"}</script>
-</main>
-<footer><div class="wrap">Svenska lernen von Deutsch aus · Dein Fortschritt wird nur in deinem Browser gespeichert.</div></footer>
-<script src="assets/stack.js"></script>
 
+<div class="hero-grid">
+  <div class="go-on" id="goon"></div>
+  <div class="panel">
+    <h3>So ist die Seite aufgebaut</h3>
+    <p style="margin:0 0 8px"><b>Lernpfad:</b> der rote Faden von A2 bis B2. Module der Reihe nach, jedes mit Lektion, Vokabeln und Test.</p>
+    <p style="margin:0 0 8px"><b>Nachschlagen:</b> Regeln und Tabellen, wenn du etwas schnell brauchst.</p>
+    <p style="margin:0"><b>Üben:</b> jeden Test einzeln wiederholen, so oft du willst.</p>
+  </div>
+</div>
+
+<h2 id="pfad">Lernpfad</h2>
+<div class="levels" id="lv"></div>
+<p><a href="lernpfad.html">Alle Module, Lernplan und Fortschritt sichern →</a></p>
+
+<h2 id="nachschlagen">Nachschlagen</h2>
+<div class="tiles"><a class="tile" href="grundlagen.html#begriffe"><h3>Grammatik-Begriffe</h3><p>Nomen, Verb, Subjekt, Haupt- und Nebensatz</p></a><a class="tile" href="grundlagen.html#verben"><h3>Verb- und Zeitformen</h3><p>Infinitiv, Präsens, Präteritum, Supinum, Perfekt …</p></a><a class="tile" href="modul-01.html#gruppen"><h3>Verbgruppen 1–4</h3><p>Wie Präteritum und Supinum gebildet werden</p></a><a class="tile" href="modul-01.html#unregelmaessig"><h3>Unregelmäßige Verben</h3><p>Die 22 wichtigsten mit allen Formen</p></a><a class="tile" href="modul-01.html#zeitform"><h3>Perfekt oder Präteritum?</h3><p>Regeln und die deutsche Falle</p></a><a class="tile" href="modul-01.html#zeit"><h3>Zeitausdrücke</h3><p>i lördags, på lördag, för … sedan, om …</p></a></div>
+<p><a href="nachschlagen.html">Alles zum Nachschlagen →</a></p>
+
+<h2 id="ueben">Freies Üben</h2>
+<p class="sec-intro">Dein bestes Ergebnis steht auf der Kachel. Ab 70 % gilt ein Test als bestanden.</p>
+<div class="tiles"><a class="tile" href="grundlagen.html#pruefung" data-id="grundlagen"><h3>Welche Form ist das?</h3><p>Zeitformen erkennen · 8 Aufgaben</p><div class="best"></div></a><a class="tile" href="denkverben.html#pruefung" data-id="denkverben"><h3>tro, tycka, tänka</h3><p>Welches Verb passt? · 12 Aufgaben</p><div class="best"></div></a><a class="tile" href="v2-regel.html#pruefung" data-id="v2"><h3>V2-Regel und Satzbau</h3><p>Wortstellung · 15 Aufgaben</p><div class="best"></div></a><a class="tile" href="vokabeltest-1.html" data-id="vokabel1"><h3>Vokabeltest 1</h3><p>Alltag und Arbeit · 71 Punkte</p><div class="best"></div></a><a class="tile" href="modul-01.html#pruefung" data-id="m01"><h3>Modultest 1: Vergangenheit</h3><p>Präteritum, Perfekt, Zeitausdrücke · 51 Punkte</p><div class="best"></div></a><a class="tile" href="modul-01.html#vokabeln"><h3>Karteikarten: Wochenende</h3><p>30 Wörter, beide Richtungen</p><div class="best"></div></a></div>
+
+<script>
+// läuft nach modules.js
+addEventListener('DOMContentLoaded', () => {
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P = progress(), g = document.getElementById('goon');
+if (!P.any) {
+  g.innerHTML = `<small>Neu hier?</small><h2>Starte mit Modul 0: Einstieg</h2><p>Erst die Grammatik-Begriffe, dann tro/tycka/tänka, die V2-Regel und ein Vokabeltest. Danach geht es mit Modul 1 weiter.</p><a class="cta" href="grundlagen.html">Los geht's</a>`;
+} else if (P.next) {
+  const m = P.next.m, i = Math.max(0, P.next.sc.findIndex(s => s == null || s < PASS));
+  g.innerHTML = `<small>Weiterlernen</small><h2>Modul ${esc(m.n)}: ${esc(m.title)}</h2><p>${esc(m.grammar)}</p>
+    <div class="pbar" role="progressbar" aria-valuenow="${P.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${P.pct}%"></span></div>
+    <p>Gesamtfortschritt bis B2: ${P.pct} % · ${P.done} von ${P.total} Kernstunden</p>
+    <a class="cta" href="${m.links[i][1]}">Weiter: ${esc(m.links[i][0])}</a>`;
+} else {
+  g.innerHTML = `<small>Stark!</small><h2>Alle verfügbaren Module geschafft</h2><p>Neue Module folgen. Bis dahin: frei üben und Karteikarten wiederholen.</p><a class="cta" href="#ueben">Zum Üben</a>`;
+}
+document.getElementById('lv').innerHTML = LEVELS.map(l => {
+  const xs = P.all.filter(x => x.m.level === l.id), d = xs.filter(x => x.st === 'done').length;
+  return `<a class="lvcard" href="lernpfad.html#${l.id}"><b>${esc(l.name.split(' · ')[0])}</b><p>${esc(l.name.split(' · ')[1])} · ${d} von ${xs.length} geschafft</p><div class="dots">${xs.map(x => `<span class="dot ${x.st}${x.m.checkpoint ? ' cp' : ''}" title="${esc(x.m.title)}"></span>`).join('')}</div></a>`;
+}).join('');
+for (const t of document.querySelectorAll('.tile[data-id]')) {
+  const b = bestOf(t.dataset.id);
+  if (b != null) { const e = t.querySelector('.best'); e.textContent = `Bestes Ergebnis: ${b} %` + (b >= PASS ? ' ✓' : ''); if (b < PASS) e.style.color = 'var(--mut)'; }
+}
+});
+</script>
+
+
+</main>
+<footer><div class="wrap">Svenska lernen von Deutsch aus · Dein Fortschritt wird nur in deinem Browser gespeichert. <a href="lernpfad.html#sichern">Fortschritt sichern</a></div></footer>
+<script src="assets/stack.js"></script>
+<script src="assets/modules.js"></script>
 </body>
 </html>
