@@ -64,7 +64,12 @@ document.getElementById('lv').innerHTML = LEVELS.map(l => {
 }).join('');
 for (const t of document.querySelectorAll('.tile[data-id]')) {
   const b = bestOf(t.dataset.id);
-  if (b != null) { const e = t.querySelector('.best'); e.textContent = `Bestes Ergebnis: ${b} %` + (b >= PASS ? ' ✓' : ''); if (b < PASS) e.style.color = 'var(--mut)'; }
+  const e = t.querySelector('.best'); let run = null;
+  try { run = JSON.parse(localStorage.getItem('run-' + t.dataset.id)); } catch (x) {}
+  const parts = [];
+  if (b != null) parts.push(`Bestes Ergebnis: ${b} %` + (b >= PASS ? ' ✓' : ''));
+  if (run && run.ans) parts.push(`Angefangen: ${Object.keys(run.ans).length} Antworten gespeichert`);
+  e.textContent = parts.join(' · '); if (b == null || b < PASS) e.style.color = 'var(--mut)';
 }
 });
 </script>

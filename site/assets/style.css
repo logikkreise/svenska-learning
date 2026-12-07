@@ -156,3 +156,5 @@ textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;padding
 .nav .theme{margin-left:auto;font:600 14px Inter,sans-serif;color:#fff;background:#0a4073;border:1px solid #2a6aa8;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 .nav .theme:hover{border-color:var(--yel)}
 .filter{display:flex;flex-wrap:wrap;margin:4px 0 8px}
+.secp{font:600 13px Inter,sans-serif;color:var(--mut);background:var(--blue2);border-radius:999px;padding:3px 10px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.secp.fin{color:var(--ok);background:var(--okbg)}
