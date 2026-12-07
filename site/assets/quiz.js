@@ -4,6 +4,7 @@
 // section.pick = n zieht bei jedem Durchgang n zufällige Aufgaben aus der Section.
 // Jede Antwort wird sofort im Browser gespeichert (run-<id>) und beim nächsten Besuch wiederhergestellt.
 window.startQuiz = function (Q) {
+window.__activeQuiz = Q;
 const root = document.getElementById('quiz');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sh = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
@@ -175,7 +176,7 @@ if (run && run.sig === sig && Array.isArray(run.sel) && run.ans && Object.keys(r
     const pairs = render(`<div class="note" id="resume"><b>Fortgesetzt:</b> Deine bisherigen Antworten sind wieder da (${n} Aufgaben). <button class="btn" id="fresh" style="margin:6px 0 0">Von vorn beginnen</button></div>`);
     replaying = true;
     for (const [q, it] of pairs) { const v = run.ans[keyOf.get(it)]; if (v !== undefined) replay(q, it, v); }
-    replaying = false; save(); restored = true;
+    replaying = false; restored = true;   // kein save(): Wiederherstellen ist keine neue Änderung
     const next = pairs.find(([q, it]) => run.ans[keyOf.get(it)] === undefined);
     if (next && location.hash !== '#quiz') setTimeout(() => next[0].scrollIntoView({ block: 'center' }), 50);
   } catch (e) { replaying = false; store.del(RUN); }

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konto · Svenska</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b4f8a">
+<meta name="apple-mobile-web-app-title" content="Svenska">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<nav class="nav" aria-label="Hauptnavigation"><a class="logo" href="./"><img src="assets/favicon.svg" alt="" width="22" height="22">Svenska</a><a href="./">Start</a><a href="lernpfad.html">Lernpfad</a><a href="nachschlagen.html">Nachschlagen</a><a href="./#ueben">Üben</a><a href="konto.html" aria-current="page">Konto</a><button class="theme" id="theme" type="button" aria-label="Farbmodus wechseln">◐ Auto</button></nav>
+<h1>Konto</h1>
+<p>Fortschritt auf allen Geräten: einmal anmelden, dann wird automatisch abgeglichen.</p>
+
+</div></header>
+<main class="wrap">
+
+<div id="konto-page"></div>
+<div class="hero-grid">
+  <div class="panel" id="k-box" aria-live="polite"></div>
+  <div class="panel">
+    <h3>So funktioniert es</h3>
+    <p style="margin:0 0 8px">Mit einem Konto ist dein Fortschritt auf <b>allen deinen Geräten</b> gleich: Handy, Laptop, Homescreen-App.</p>
+    <p style="margin:0 0 8px">Übertragen werden deine besten Testergebnisse, angefangene Tests und die Lernzeit pro Woche. Das geht automatisch, sobald du etwas beantwortest.</p>
+    <p style="margin:0">Auf jedem Gerät gibst du einmal deinen <b>Zugangscode</b> ein. Behandle ihn wie ein Passwort.</p>
+  </div>
+</div>
+<h2>Gut zu wissen</h2>
+<ul>
+  <li>Hast du auf einem Gerät schon geübt, bevor du dich anmeldest, geht nichts verloren: Die Stände werden zusammengeführt, das bessere Ergebnis gewinnt.</li>
+  <li>Ohne Internet übst du einfach weiter. Der Abgleich passiert, sobald wieder eine Verbindung besteht und du die Seite öffnest.</li>
+  <li>Abmelden löscht nichts. Der Stand bleibt auf diesem Gerät und auf dem Server.</li>
+  <li>Der Zugangscode wird auf diesem Gerät gespeichert. Melde dich auf fremden Geräten nach dem Üben wieder ab.</li>
+</ul>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const box = document.getElementById('k-box'), S = window.SvenskaSync;
+  if (!S) { box.innerHTML = '<p>Dein Browser erlaubt keine Speicherung. Konten funktionieren hier leider nicht.</p>'; return; }
+  const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  const time = t => t ? new Date(t).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }) : 'noch nie';
+  function draw(msg = '', bad = false) {
+    const st = S.state();
+    const m = msg ? `<p class="${bad ? 'k-bad' : 'k-ok'}" role="status">${msg}</p>` : '';
+    if (st.konto) {
+      box.innerHTML = `<h3>Angemeldet als ${cap(st.konto)}</h3><p style="margin:0">Zuletzt abgeglichen: <span id="k-last">${time(st.last)}</span></p>${m}
+        <button class="btn main" id="k-sync">Jetzt abgleichen</button><button class="btn" id="k-out">Abmelden</button>`;
+      document.getElementById('k-sync').onclick = async e => { e.target.disabled = true; e.target.textContent = 'Gleiche ab …'; const r = await S.sync(); draw(r.error ? S.message(r.error) : 'Alles abgeglichen.', !!r.error); };
+      document.getElementById('k-out').onclick = () => { S.logout(); draw('Abgemeldet. Dein Fortschritt bleibt auf diesem Gerät.'); };
+    } else {
+      box.innerHTML = `<h3>Anmelden</h3><form id="k-form" class="inp" style="margin-top:8px"><input id="k-code" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="Zugangscode" aria-label="Zugangscode"><button class="btn main" style="margin:0">Anmelden</button></form>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px"><input type="checkbox" id="k-show"> Code anzeigen</label>${m}`;
+      document.getElementById('k-show').onchange = e => { document.getElementById('k-code').type = e.target.checked ? 'text' : 'password'; };
+      document.getElementById('k-form').onsubmit = async e => {
+        e.preventDefault();
+        const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Prüfe …';
+        const r = await S.login(document.getElementById('k-code').value);
+        draw(r.ok ? 'Angemeldet. Dein Fortschritt wurde zusammengeführt und ist jetzt auf allen Geräten gleich.' : S.message(r.error), !r.ok);
+      };
+    }
+  }
+  draw();
+});
+</script>
+
+
+</main>
+<footer><div class="wrap">Svenska lernen von Deutsch aus · Dein Fortschritt wird in diesem Browser gespeichert, mit <a href="konto.html">Konto</a> auf allen Geräten.</div></footer>
+<script src="assets/stack.js"></script>
+<script src="assets/theme.js"></script>
+<script src="assets/sync.js"></script>
+
+</body>
+</html>

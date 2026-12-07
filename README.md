@@ -13,6 +13,7 @@ Live: **https://svenska.logikkreise.de**
 site/
   index.html            Startseite
   lernpfad.html         Lernpfad A2 → B2, Fortschritt, Export/Import
+  konto.html            Anmelden mit Zugangscode, Fortschritt auf allen Geräten
   modul-01.html         Modul 1: Vergangenheit erzählen
   grundlagen.html       Grammatik-Begriffe + Übung
   denkverben.html       tro / tycka / tänka + Prüfung
@@ -24,7 +25,10 @@ site/
   assets/modules.js     Modul-Liste des Lernpfads (Titel, Ziele, Stunden, Tests, Links)
   assets/lernpfad.js    Fortschrittsberechnung und Export/Import
   assets/cards.js       Karteikarten (window.CARDS)
+  assets/sync.js        Konto-Synchronisierung (Fortschritt ↔ Server)
 deploy/nginx-…conf      nginx-Konfiguration
+deploy/nginx-konten.conf  nginx-Snippet für Konten
+deploy/setup-konten.sh    legt Konten und Zugangscodes an
 .github/workflows/      Deploy-Workflow
 ```
 
@@ -121,3 +125,35 @@ Jede Übungsseite setzt `window.QUIZ` und bindet `assets/quiz.js` ein:
 Neue Seite auf der Startseite (`index.html`) als Kachel mit `data-id` = Quiz-`id` verlinken.
 
 Neues Modul: Seite `modul-NN.html` mit Quiz-`id` `mNN` anlegen und in `assets/modules.js` beim Modul `links` setzen. Ein Modul gilt als geschafft, wenn alle `tests` mindestens 70 % erreichen.
+
+## Konten (Fortschritt auf allen Geräten)
+
+Ohne eigenen Server-Dienst: nginx speichert pro Konto eine JSON-Datei unter `/var/lib/svenska/sync/<konto>.json`.
+Angemeldet wird mit einem zufälligen Zugangscode (Header `X-Svenska-Code`), den `setup-konten.sh` erzeugt.
+
+**Einrichtung auf dem Server (einmalig):**
+
+```bash
+# 1. Skript und Snippet auf den Server holen (oder Inhalt kopieren)
+curl -fsSLO https://raw.githubusercontent.com/logikkreise/svenska-learning/main/deploy/setup-konten.sh
+curl -fsSLO https://raw.githubusercontent.com/logikkreise/svenska-learning/main/deploy/nginx-konten.conf
+#   (privates Repo: Dateien stattdessen per Copy & Paste anlegen)
+
+# 2. Konten anlegen – gibt die Zugangscodes aus
+sudo bash setup-konten.sh name1 name2
+
+# 3. Snippet in den 443-server-Block von /etc/nginx/sites-available/svenska.logikkreise.de einfügen
+sudo nano /etc/nginx/sites-available/svenska.logikkreise.de
+
+# 4. Prüfen und neu laden
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+Prüfen (ersetze CODE): `curl -i -H "X-Svenska-Code: CODE" https://svenska.logikkreise.de/sync/state`
+→ `404` mit `X-Svenska-Konto: name1` heißt: eingerichtet, noch keine Daten. `403` heißt: Code falsch.
+
+**Weitere Konten oder neuer Code:** `sudo bash setup-konten.sh name3` (bestehende Codes bleiben), danach `sudo systemctl reload nginx`.
+Alle Codes stehen in `/root/svenska-zugangscodes.txt`.
+
+**Zusammenführen:** beste Ergebnisse → höheres gewinnt; angefangene Tests und Lernzeit → neuere Änderung gewinnt (inkl. abgeschlossener Tests).
+Schutz: unbekannte Codes werden nach 10 schnellen Versuchen pro IP gebremst (429), nur GET und PUT erlaubt, max. 1 MB.
